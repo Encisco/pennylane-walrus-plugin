@@ -1,0 +1,10 @@
+# requirements.txt
+# Using exact versions from the validated working environment.
+scipy==1.15.3
+matplotlib==3.10.3
+networkx==3.4.2
+qutip==5.2.0
+pennylane==0.41.1   # v0.42+ is untested with this plugin.
+jax==0.4.28         # jaxlib version must match.
+jaxlib==0.4.28
+optax==0.2.5

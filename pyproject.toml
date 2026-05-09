@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pennylane-walrus-plugin"
+version = "0.5.0"
+authors = [
+  { name="Lisa Encisco", email="intentional.lisa@gmail.com" },
+]
+description = "A multi-phase PennyLane plugin for Walrus-based photonic quantum simulation."
+readme = "readme.md"
+
+[project.entry-points."pennylane.plugins"]
+"walrus.simulator.v1" = "pennylane_walrus.walrus_device_v1:WalrusDeviceV1"
+"walrus.differentiable" = "pennylane_walrus.walrus_device_v2:WalrusDeviceV2"
+"walrus.advanced" = "pennylane_walrus.walrus_device_v3:WalrusDeviceV3"
+"walrus.simulator.v4" = "pennylane_walrus.walrus_device_v4:WalrusDeviceV4"
+"walrus.threshold_simulator" = "pennylane_walrus.walrus_device_v5:WalrusDeviceV5"
+
+# --- THIS IS THE UPDATE ---
+# This tells the installer to look for packages inside the 'src' directory.
+[tool.setuptools.packages.find]
+where = ["src"]
